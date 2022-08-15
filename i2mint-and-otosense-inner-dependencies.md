@@ -1,7 +1,19 @@
 Running the code included in appendix produces the following image:
 
-![open_source_inner_deps](https://user-images.githubusercontent.com/1906276/184706209-0e4f4d1d-4fe3-4b35-b6af-0e3fd55ce318.svg)
-[download pdf](https://github.com/i2mint/i2mint/files/9339459/i2mint_and_otosense_all_open_source_inner_deps.pdf)
+![i2mint_and_otosense_selection_of_open_source_inner_deps](https://user-images.githubusercontent.com/1906276/184710922-528ed5d3-dff1-4e24-9fe3-47f47581fa16.svg)
+
+If you have trouble seeing details of the image above, check out 
+the [svg](https://user-images.githubusercontent.com/1906276/184710922-528ed5d3-dff1-4e24-9fe3-47f47581fa16.svg) or 
+the [pdf](https://github.com/i2mint/i2mint/files/9339607/i2mint_and_otosense_selection_of_open_source_inner_deps.pdf)
+
+
+# Appendix: A slightly bigger set
+
+![open_source_inner_deps](https://user-images.githubusercontent.com/1906276/184709407-12ee2f26-b487-46b8-b07a-6a3fe4e91b58.svg)
+
+If you have trouble seeing details of the image above, check out 
+the [svg](https://user-images.githubusercontent.com/1906276/184709407-12ee2f26-b487-46b8-b07a-6a3fe4e91b58.svg) or 
+the [pdf](https://github.com/i2mint/i2mint/files/9339556/i2mint_and_otosense_all_open_source_inner_deps.pdf)
 
 
 # Appendix: Code to analyze dependencies and generate graph
@@ -89,7 +101,9 @@ pkg_and_deps = list(
         exclude_names=(
             'omisc', 'know', 'ooq', 'oplot', 'dexis', 'plunk',
             'qo', 'oui_notebook', 'odat', 'privates', 'pyckup', 'dacc', 'udos',
-            'dashfront', 'toy'
+            'dashfront', 'toy',
+            'pchealthstream2py', 'videostream2py', 'plcstream2py',
+            'sshdol', 'ftpdol', 'arangodol', 'dropboxdol', 'aiofiledol'
         ),
         include_names=root_names)
 )
