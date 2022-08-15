@@ -122,3 +122,48 @@ digraph
 
 ```
 
+## Also useful
+
+The following pattern was used to list all packages ending with "dol", in order to pick and choose items to exclude:
+
+```python
+it = map(itemgetter(0), pkg_and_deps)
+it = filter(lambda x: x.endswith('dol'), it)
+it = map(lambda x: f"'{x}'", it)
+print(*it, sep=', ')
+```
+
+otherwise put:
+
+```python
+from operator import itemgetter
+from i2 import Pipe
+from functools import partial
+
+g = Pipe(
+    partial(map, itemgetter(0)),
+    partial(filter, lambda x: x.endswith('dol')),
+    partial(map, lambda x: f"'{x}'"),
+)
+it = map(itemgetter(0), pkg_and_deps)
+it = filter(lambda x: x.endswith('dol'), it)
+print(*g(pkg_and_deps), sep=', ')
+```
+
+which led us to make [this enhancement issue in creek](https://github.com/i2mint/creek/issues/4).
+Example of it's application:
+
+```python
+print_keys_ending_in_dol = (
+    Stacker()
+        .map(itemgetter(0))
+        .filter(lambda x: x.endswith('dol'))
+        .map(lambda x: f"'{x}'")
+        .join(', ')
+        .append(print)
+)
+
+print_keys_ending_in_dol(pkg_and_deps)
+```
+
+
