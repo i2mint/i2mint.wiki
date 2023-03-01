@@ -8,4 +8,8 @@
 
 In essence, Dependency Injection is a technique for implementing Dependency Inversion, which helps achieve loose coupling between different components of a system. By decoupling the components, it becomes easier to maintain, test, and evolve the system over time, as changes to one component do not affect the other components.
 
+# DDD: Domain Driven Design
+
+[Domain Driven Design (DDD)](https://en.wikipedia.org/wiki/Domain-driven_design) 
+is a software development approach that emphasizes understanding and modeling the business domain to build software that is aligned with business needs. It advocates the use of a common language between developers and domain experts to model the business domain, splitting the domain into bounded contexts, using aggregates, entities and value objects to model domain concepts, and domain services and events to encapsulate domain logic. The philosophy of DDD is to focus on the core business domain and to build software that accurately reflects its behaviors and rules, resulting in more maintainable, reliable, and scalable software systems.
 
