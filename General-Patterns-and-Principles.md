@@ -9,3 +9,14 @@
 In essence, Dependency Injection is a technique for implementing Dependency Inversion, which helps achieve loose coupling between different components of a system. By decoupling the components, it becomes easier to maintain, test, and evolve the system over time, as changes to one component do not affect the other components.
 
 
+# Facade and Centralize Data Access
+
+This is [Dependency Inversion](https://github.com/i2mint/i2mint/wiki/General-Patterns-and-Principles#di-dependency-inversion)
+applied to data access. 
+
+What to do: Get your data through a as centralized-as-possible, as-simple-as-possible and as-domain-specific-as-possible interface. 
+
+What **not** to do: Have any code that opens files, connects to DBs, downloads URLs etc. anywhere in your business logic code. 
+
+How? The main idea of the pattern comes in many names such as [Data Access Object (DAO)](https://en.wikipedia.org/wiki/Data_access_object), [Repository Pattern](https://www.cosmicpython.com/book/chapter_02_repository.html), [Hexagonal architecture, or ports and adapters architecture](https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)) for data.
+
