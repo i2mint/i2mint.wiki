@@ -1,3 +1,21 @@
+# CCM: Conventional Commit Messages
+
+You'll find [here](https://www.conventionalcommits.org/en/v1.0.0/#summary) 
+an effort (beyond python) to introduce more consistency in commit messages. 
+I don't abide to the convention strictly, but do inspire myself from it (and revisit the specification from time to time) to gravitate towards more structured comments. 
+
+If there's one thing to get from the specification, it's the inclusion of "commit types", which you include as the first word of your commit message, followed by a semi-colon. Here are the standard ones.
+
+* **feat**: A new feature or functionality has been added to the codebase.
+* **fix**: A bug or issue has been fixed in the codebase.
+* **docs**: Documentation has been updated, such as README or API documentation.
+* **style**: Changes have been made to the codebase's formatting, style, or whitespace, but not affecting the code's meaning or behavior.
+* **refactor**: Changes have been made to the codebase that neither fixes a bug nor adds a feature, such as restructuring or renaming a function.
+* **test**: Changes have been made to the codebase's test suite, such as adding or updating unit or integration tests.
+* **chore**: Changes to the codebase that are related to maintenance or housekeeping tasks, such as updating dependencies, adding TODOs or comments, or refactoring code for improved maintainability.
+* **perf**: Changes to the codebase that improves performance or optimizes the codebase.
+build: Changes to the codebase's build system, such as updating dependencies, adding new build tasks or scripts, or updating configuration files.
+* **ci**: Changes to the codebase's continuous integration or deployment system, such as updating build or deployment pipelines or configuration files.
 
 
 # NLFR: No Local Files References
