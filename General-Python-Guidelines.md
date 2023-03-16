@@ -1,3 +1,59 @@
+# UGM: Use generators more
+
+Using generators instead of making and returning a iterable object (list/tuple/set/dict...) tends to be:
+* More versatile (you can use it as a iterator, or choose the iterable type you want to stick it in)
+* Better for RAM and computation (in most cases)
+* Makes for cleaner, shorter, more to the point code
+
+It's probably why python 3 converted many builtins (`map`, `filter`, etc.) to generators.
+
+(Though note that it's not always the best choice -- but is quite often.)
+
+Consider this typical code pattern:
+
+```python
+def get_an_iterable(n=10):
+    cumul = list()
+    for i in range(n):
+        cumul.append(i * 2)
+    return cumul
+```
+
+Versus:
+
+```
+def the_generator_way(n=10):
+    for i in range(n):
+        yield i * 2
+```
+
+which can than be used as `list(the_generator_way(n=10))` or `set(the_generator_way(n=10))`, etc.
+
+You can also pipe the generator into your iterable factory of choice, to get a ready to use function:
+
+```python
+from i2 import Pipe
+
+f = Pipe(the_generator_way, list)
+f(5)
+# [0, 2, 4, 6, 8]
+```
+
+Or, if you don't care about reusing the underlying generator (but still care about clean code), you can do something like this:
+
+```python
+from i2 import postprocess
+
+@postprocess(list)
+def a_generator_inside(n=10):
+    for i in range(n):
+        yield i * 2
+        
+a_generator_inside(5)
+# [0, 2, 4, 6, 8]
+```
+
+
 # CCM: Conventional Commit Messages
 
 You'll find [here](https://www.conventionalcommits.org/en/v1.0.0/#summary) 
