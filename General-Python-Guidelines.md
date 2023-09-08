@@ -101,6 +101,8 @@ elif __import__('platform').node() == 'SOMEONE_ELSES_COMPUTER_ID':
     filepath = 'PUT_YOUR_OWN_FILEPATH_HERE'
 ```
 
+Note: `platform` is a builtin.
+
 # SE: Specify exceptions
 
 So not:
