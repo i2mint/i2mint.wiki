@@ -84,6 +84,22 @@ For accessing files that are included in a package, you can use [importlib.resou
 
 If, on the other hand, you need to pull data from resources external to the package, using URLs, you should check out [graze](https://pypi.org/project/graze/).
 
+If you're in a notebook, using a file, but you think you **ever** might be sharing it, and the two solutions above are not appropriate, you might consider just doing this:
+
+```python
+if __import__('platform').node() == 'YOUR_COMPUTER_ID':  # which you get by doing `__import__('platform').node()`
+    filepath = 'YOUR_LOCAL_FILE'
+else:
+    raise ValueError('You need to specify your own local filepath!')
+
+```
+
+Whoever gets this notebook or code sees the error, and then adapts by adding there own:
+
+```python
+elif __import__('platform').node() == 'SOMEONE_ELSES_COMPUTER_ID':
+    filepath = 'PUT_YOUR_OWN_FILEPATH_HERE'
+```
 
 # SE: Specify exceptions
 
